@@ -1,0 +1,338 @@
+<?page title="Daftar Pengajuan Pinjaman" contentType="text/html;charset=UTF-8"?>
+
+<zk>
+
+    <style>
+
+        body {
+        background: #f3f4f6;
+        font-family: Segoe UI, Arial, sans-serif;
+        }
+
+        .main-container {
+
+        width: 98%;
+
+        margin: 20px auto;
+
+        background: white;
+
+        border: 1px solid #dddddd;
+
+        border-radius: 12px;
+
+        padding: 25px;
+
+        box-shadow: 0 4px 15px rgba(0,0,0,.08);
+        }
+
+        .header {
+
+        background: linear-gradient(
+        135deg,
+        #8B0000,
+        #B71C1C
+        );
+
+        padding: 25px;
+
+        border-radius: 12px;
+
+        text-align: center;
+        }
+
+        .main-title {
+
+        font-size: 28px;
+
+        font-weight: bold;
+
+        color: white;
+        }
+
+        .sub-title {
+
+        color: #f5d6d6;
+
+        font-size: 13px;
+
+        margin-top: 5px;
+        }
+
+        .search-box {
+
+        height: 42px !important;
+
+        border-radius: 8px !important;
+        }
+
+        .search-btn {
+
+        background: linear-gradient(
+        135deg,
+        #8B0000,
+        #B71C1C
+        ) !important;
+
+        color: white !important;
+
+        border: none !important;
+
+        border-radius: 8px !important;
+
+        font-weight: bold !important;
+
+        height: 42px !important;
+        }
+
+        .search-btn:hover {
+
+        box-shadow: 0 6px 15px rgba(139,0,0,.25);
+        }
+
+        .search-btn:active {
+
+        background: #5A0000 !important;
+        }
+
+        .update-btn {
+
+        background: #1976D2 !important;
+
+        color: white !important;
+
+        border: none !important;
+
+        border-radius: 6px !important;
+
+        font-weight: bold !important;
+
+        min-width: 85px !important;
+
+        height: 34px !important;
+        }
+
+        .update-btn:hover {
+
+        background: #1565C0 !important;
+        }
+
+        .update-btn:active {
+
+        background: #0D47A1 !important;
+        }
+
+        .delete-btn {
+
+        background: #D32F2F !important;
+
+        color: white !important;
+
+        border: none !important;
+
+        border-radius: 6px !important;
+
+        font-weight: bold !important;
+
+        min-width: 85px !important;
+
+        height: 34px !important;
+        }
+
+        .delete-btn:hover {
+
+        background: #B71C1C !important;
+        }
+
+        .delete-btn:active {
+
+        background: #8E0000 !important;
+        }
+
+        .z-listbox {
+
+        border: 1px solid #dddddd !important;
+
+        border-radius: 10px !important;
+
+        overflow: hidden !important;
+        }
+
+        .z-listheader {
+
+        background: #8B0000 !important;
+
+        border-color: #700000 !important;
+
+        height: 65px !important;
+        }
+
+        .z-listheader-content {
+
+        color: white !important;
+
+        font-weight: bold !important;
+
+        text-align: center !important;
+
+        white-space: normal !important;
+
+        line-height: 18px !important;
+
+        font-size: 13px !important;
+        }
+
+        .z-listcell-content {
+
+        padding-top: 10px !important;
+
+        padding-bottom: 10px !important;
+        }
+
+        .z-listitem:hover {
+
+        background: #fff5f5 !important;
+        }
+
+    </style>
+
+    <window width="100%"
+            border="none"
+            apply="org.zkoss.bind.BindComposer"
+            viewModel="@id('vm') @init('com.fif.DaftarPengajuanPinjamanVM')">
+
+        <div sclass="main-container">
+
+            <div sclass="header">
+
+                <label value="Daftar Pengajuan Pinjaman"
+                       sclass="main-title"
+                       style="display:block;" />
+
+                <label value="Monitoring dan pencarian data pengajuan pinjaman"
+                       sclass="sub-title"
+                       style="display:block;" />
+
+            </div>
+
+            <vlayout width="100%"
+                     spacing="15px"
+                     style="margin-top:20px;">
+
+                <hlayout spacing="8px">
+
+                    <textbox width="300px"
+                             placeholder="Cari Nama Lengkap..."
+                             value="@bind(vm.keyword)"
+                             sclass="search-box"/>
+
+                    <button label="Cari"
+                            sclass="search-btn"
+                            onClick="@command('cari')" />
+
+                </hlayout>
+
+                <listbox width="100%"
+                         mold="paging"
+                         pageSize="5"
+                         model="@load(vm.listPengajuan)">
+
+                    <listhead>
+
+                        <listheader label="No"
+                                    width="60px"
+                                    align="center"/>
+
+                        <listheader label="Nama Lengkap"
+                                    width="220px"
+                                    align="center"/>
+
+                        <listheader label="Nomor Telepon"
+                                    width="160px"
+                                    align="center"/>
+
+                        <listheader label="Penghasilan Bulanan"
+                                    width="180px"
+                                    align="center"/>
+
+                        <listheader label="Total Cicilan dan Utang Bulanan Saat Ini"
+                                    width="300px"
+                                    align="center"/>
+
+                        <listheader label="Tujuan Pinjaman"
+                                    width="180px"
+                                    align="center"/>
+
+                        <listheader label="Riwayat Pembayaran"
+                                    width="180px"
+                                    align="center"/>
+
+                        <listheader label="Actions"
+                                    width="260px"
+                                    align="center"/>
+
+                    </listhead>
+
+                    <template name="model"
+                              var="each"
+                              status="status">
+
+                        <listitem>
+
+                            <listcell style="text-align:center;">
+                                <label value="@load(status.index + 1)" />
+                            </listcell>
+
+                            <listcell style="text-align:left;">
+                                <label value="@load(each.namaLengkap)" />
+                            </listcell>
+
+                            <listcell style="text-align:center;">
+                                <label value="@load(each.nomorTelepon)" />
+                            </listcell>
+
+                            <listcell style="text-align:center;">
+                                <label value="@load(each.penghasilanBulanan)" />
+                            </listcell>
+
+                            <listcell style="text-align:center;">
+                                <label value="@load(each.totalCicilanBulanan)" />
+                            </listcell>
+
+                            <listcell style="text-align:center;">
+                                <label value="@load(each.tujuanPinjaman)" />
+                            </listcell>
+
+                            <listcell style="text-align:center;">
+                                <label value="@load(each.riwayatPembayaran)" />
+                            </listcell>
+
+                            <listcell style="text-align:center;">
+
+                                <hlayout spacing="8px">
+
+                                    <button label="Update"
+                                            sclass="update-btn"
+                                            onClick="@command('updateData', data=each)" />
+
+                                    <button label="Delete"
+                                            sclass="delete-btn"
+                                            onClick="@command('deleteData', data=each)" />
+
+                                </hlayout>
+
+                            </listcell>
+
+                        </listitem>
+
+                    </template>
+
+                </listbox>
+
+            </vlayout>
+
+        </div>
+
+    </window>
+
+</zk>

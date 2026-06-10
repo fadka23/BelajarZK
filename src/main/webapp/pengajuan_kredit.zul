@@ -1,0 +1,252 @@
+<?page title="Pengajuan Kredit Digital" contentType="text/html;charset=UTF-8"?>
+
+<zk>
+    <window
+            width="100%"
+            border="none"
+            apply="org.zkoss.bind.BindComposer"
+            viewModel="@id('vm') @init('com.fif.PengajuanKreditVM')">
+
+    <style>
+
+        body {
+        background: #f3f4f6;
+        font-family: Segoe UI, Arial, sans-serif;
+        }
+
+        .main-container {
+
+        width: 1100px;
+
+        margin: 20px auto;
+
+        background: white;
+
+        border: 1px solid #dddddd;
+
+        border-radius: 12px;
+
+        padding: 25px;
+
+        box-shadow:
+        0 4px 15px rgba(0,0,0,.08);
+        }
+
+        .header {
+
+        background:
+        linear-gradient(
+        135deg,
+        #8B0000,
+        #B71C1C
+        );
+
+        padding: 25px;
+
+        border-radius: 12px;
+
+        text-align: center;
+        }
+
+        .main-title {
+
+        font-size: 28px;
+
+        font-weight: bold;
+
+        color: white;
+        }
+
+        .sub-title {
+
+        color: #f5d6d6;
+
+        font-size: 13px;
+
+        margin-top: 5px;
+        }
+
+        .form-card {
+
+        margin-top: 25px;
+        }
+
+        .field-label {
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        color: #333333;
+        }
+
+        .helper-text {
+
+        font-size: 12px;
+
+        color: #888888;
+        }
+
+        .z-textbox,
+        .z-longbox {
+
+        height: 42px !important;
+
+        border-radius: 8px !important;
+        }
+
+        .submit-btn {
+
+        background:
+        linear-gradient(
+        135deg,
+        #8B0000,
+        #B71C1C
+        ) !important;
+
+        color: white !important;
+
+        font-weight: bold !important;
+
+        border: none !important;
+
+        border-radius: 10px !important;
+
+        height: 48px !important;
+
+        font-size: 15px !important;
+        }
+
+        .submit-btn:hover {
+
+        box-shadow:
+        0 6px 15px rgba(139,0,0,.25);
+        }
+
+    </style>
+
+    <div sclass="main-container">
+
+        <div sclass="header">
+
+            <label value="Formulir Pengajuan Kredit"
+                   sclass="main-title"
+                   style="display:block;" />
+
+            <label value="Lengkapi data berikut untuk melanjutkan pengajuan kredit"
+                   sclass="sub-title"
+                   style="display:block;" />
+
+        </div>
+
+        <div sclass="form-card">
+
+            <vlayout width="100%"
+                     spacing="15px">
+
+                <vlayout>
+
+                    <label value="Nama Lengkap"
+                           sclass="field-label"/>
+
+                    <textbox id="etNama"
+                             width="100%"
+                            value="@bind(vm.namaLengkap)"/>
+
+                </vlayout>
+
+                <vlayout>
+
+                    <label value="Nomor Telepon"
+                           sclass="field-label"/>
+
+                    <longbox id="etTelepon"
+                             width="100%"
+                             value="@bind(vm.nomorTelepon)"/>
+
+                </vlayout>
+
+                <vlayout>
+
+                    <label value="Penghasilan Bulanan (Rp)"
+                           sclass="field-label"/>
+
+                    <longbox id="etPenghasilan"
+                             width="100%"
+                             value="@bind(vm.penghasilanBulanan)"/>
+
+                </vlayout>
+
+                <label value="Digunakan untuk kapasitas bayar dan skor pendapatan."
+                       sclass="helper-text"/>
+
+                <vlayout>
+
+                    <label value="Total Cicilan dan Utang Bulanan Saat Ini (Rp)"
+                           sclass="field-label"/>
+
+                    <longbox id="etTotalCicilan"
+                             width="100%"
+                             value="@bind(vm.totalCicilanBulanan)"/>
+
+                </vlayout>
+
+                <label value="Untuk menghitung rasio utang terhadap penghasilan."
+                       sclass="helper-text"/>
+
+                <vlayout>
+
+                    <label value="Tujuan Pinjaman"
+                           sclass="field-label"/>
+
+                    <combobox id="dropdownTujuan"
+                              width="100%"
+                              readonly="true"
+                              autodrop="true"
+                              value="@bind(vm.tujuanPinjaman)">
+
+                        <comboitem label="Modal Usaha"/>
+                        <comboitem label="Pendidikan"/>
+                        <comboitem label="Renovasi Rumah"/>
+                        <comboitem label="Kendaraan"/>
+                        <comboitem label="Lainnya"/>
+
+                    </combobox>
+
+                </vlayout>
+
+                <vlayout>
+
+                    <label value="Riwayat Pembayaran"
+                           sclass="field-label"/>
+
+                    <combobox id="dropdownRiwayat"
+                              width="100%"
+                              readonly="true"
+                              autodrop="true"
+                              value="@bind(vm.riwayatPembayaran)">
+
+                        <comboitem label="Lancar"/>
+                        <comboitem label="Pernah Terlambat"/>
+                        <comboitem label="Sering Terlambat"/>
+
+                    </combobox>
+
+                </vlayout>
+
+                <separator height="15px"/>
+
+                <button id="btnNext"
+                        label="Submit"
+                        width="100%"
+                        sclass="submit-btn"
+                        onClick="@command('submit')"/>
+
+            </vlayout>
+
+        </div>
+
+    </div>
+</window>
+
+</zk>
